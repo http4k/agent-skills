@@ -21,6 +21,16 @@ val renderer = templates.CachingClasspath("org.example.views")
 val renderer = templates.HotReload("src/main/resources/org/example/views")
 ```
 
+## Method access allowlist
+
+Pebble defaults to an allowlist for method access, so templates cannot call methods on your view models unless their packages are allowed. Use the `allowList()` helper:
+
+```kotlin
+val templates = PebbleTemplates(allowList("com.example"))
+```
+
+`allowList` permits default safe JDK types plus classes in the given packages. Forgetting it causes render-time failures when a template calls a view-model method.
+
 ## Template Syntax
 
 ```pebble
