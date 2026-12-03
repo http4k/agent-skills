@@ -81,7 +81,20 @@ val valid = kms.verify(
 ).successValue().SignatureValid
 ```
 
+## Post-Quantum (ML-DSA / ML-KEM)
+
+```kotlin
+// ML-DSA signing: KeySpec.ML_DSA_44/65/87 with SigningAlgorithm.ML_DSA_SHAKE_256
+// Messages over 4096 bytes: compute the 64-byte mu (FIPS 204) locally and sign with EXTERNAL_MU
+kms.sign(keyId, message, ML_DSA_SHAKE_256, messageType = EXTERNAL_MU)
+
+// ML-KEM key encapsulation: KeySpec.ML_KEM_512/768/1024 with KeyUsage.ENCAPSULATE_DECAPSULATE
+// Actions: Encapsulate / Decapsulate, with the EncapsulationAlgorithm value type (ML_KEM)
+```
+
 ## Gotchas
+
+- `KeySpec` (formerly `CustomerMasterKeySpec`, kept as a deprecated typealias), `SigningAlgorithm`, `KeyUsage`, `EncryptionAlgorithm`, `EncapsulationAlgorithm` and `MessageType` (`RAW`, `DIGEST`, `EXTERNAL_MU`) are string value types, not enums. Import constants via their `Companion`; unknown values from AWS are representable
 
 - Uses JSON protocol with internal service name `"TrentService"` (KMS internals)
 - Key IDs can be: key ID UUID, key ARN, alias name (`alias/my-key`), or alias ARN

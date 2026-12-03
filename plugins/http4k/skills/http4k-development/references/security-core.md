@@ -212,7 +212,7 @@ Use `secureEquals` wherever a secret (token, password, HMAC) is compared against
 
 - **Security is just a Filter**: All security types wrap a `Filter` that returns `401 UNAUTHORIZED` on failure.
 - **Consumer lookup returns null to reject**: When using the consumer/key/lookup pattern, returning `null` rejects the request.
-- **OR stops at first success**: `OrSecurity` tries each in order and returns the first non-`401` response.
+- **OR stops at first success**: `OrSecurity` tries each in order and returns the first non-`401` response. The handler runs at most once, with the request as modified by the first passing `Security`, and its response (including a `401`) is returned unchanged.
 - **AND chains filters**: `AndSecurity` chains all filters sequentially — each sees the request modified by previous ones.
 - **OAuth types are for spec generation**: The OAuth security classes primarily exist for OpenAPI spec rendering. The `filter` parameter does the actual authentication work.
 - **OPTIONS bypass**: `ApiKeySecurity` skips auth for OPTIONS requests by default (for CORS preflight). Set `authorizeOptionsRequests = false` to disable.

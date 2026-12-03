@@ -66,5 +66,7 @@ fakeKms.behave()
 - Requires `org.bouncycastle:bcpkix-jdk18on` on the classpath
 - Extends `ChaoticHttpHandler`
 - Keys are stored in-memory and lost when the fake is discarded
-- Signing/verification uses real RSA/EC algorithms
+- Signing/verification uses real RSA/EC algorithms (including secp256k1 and ML-DSA); `MessageType.DIGEST` signs the supplied digest without re-hashing
+- ML-KEM keys support `Encapsulate`/`Decapsulate`; using them with a non-ML-KEM key gives `InvalidKeyUsageException`
+- `CreateKey` with an unsupported key spec is refused; `Sign`/`Verify` refuse what AWS refuses (wrong message type for the key, external mu not exactly 64 bytes)
 - **Key IDs are hex-encoded random bytes**, not UUIDs — do not hardcode key ID format in tests; always use the returned `KeyMetadata.KeyId` or `KeyMetadata.Arn`
