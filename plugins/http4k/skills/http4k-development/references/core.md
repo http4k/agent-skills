@@ -501,6 +501,16 @@ val client = ClientFilters.Cookies(storage = InsecureCookieStorage())
 
 `ClientFilters.Cookies` defaults to `DefaultCookieStorage()`.
 
+### Setting Cookies Explicitly
+
+```kotlin
+// Add a fixed cookie to every outgoing request
+val client = ClientFilters.SetCookie(Cookie("session", "abc123")).then(httpClient)
+
+// Add several cookies to a single request
+val request = Request(GET, "/").cookies(listOf(Cookie("a", "1"), Cookie("b", "2")))
+```
+
 ### Cookie Storage Gotchas
 
 - **`FollowRedirects` strips credentials on cross-origin redirects**: By default, `Authorization`, `Cookie`, and `Proxy-Authorization` are removed from the forwarded request when the redirect target is a different origin (different scheme, host, or port). Pass a custom `sensitiveHeaders` set to change which headers are stripped.

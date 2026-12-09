@@ -147,6 +147,20 @@ val client = ClientFilters.OpenTelemetry2xMetrics.RequestDuration()
 // Labels: http.request.method, http.response.status_code, server.address, server.port
 ```
 
+## SSE and Poly Metrics
+
+```kotlin
+// SSE: counted on connect, timed from connect to close
+val sse = ServerFilters.OpenTelemetrySseMetrics.RequestTimer()
+    .then(ServerFilters.OpenTelemetrySseMetrics.RequestCounter())
+    .then(mySseHandler)
+
+// PolyHandler: HTTP requests and SSE streams are recorded into the same metrics
+val poly = PolyFilters.OpenTelemetryMetrics.RequestTimer()
+    .then(PolyFilters.OpenTelemetryMetrics.RequestCounter())
+    .then(myPolyHandler)
+```
+
 ## Event Tracing
 
 ```kotlin
@@ -196,3 +210,4 @@ Attribute typing:
 - **SSE span lifecycle**: Unlike HTTP tracing (span ends when response returns), SSE spans live for the connection lifetime. The span ends when `close()` is called on the SSE connection, not when the `SseResponse` is returned.
 - **SSE span context propagation**: Span context is automatically restored inside SSE consumers, so `Span.current()` is valid within the consumer callback.
 - **AutoOpenTelemetryEvents requires format-core**: The `http4k-format-core` dependency is needed for JSON type introspection.
+- **`AutoOpenTelemetryEvents` skips unrecorded events**: Events are not marshalled when the current span isn't recording or, with no active span, when the OpenTelemetry logs bridge is a no-op.

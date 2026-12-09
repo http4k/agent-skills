@@ -99,6 +99,18 @@ val moshi = Moshi.Builder()
 
 `TypedJsonAdapterFactory<T>` implements both `JsonAdapter<T>` and `JsonAdapter.Factory`, so it routes only to instances of `T`.
 
+### Kotlin objects as names
+
+`ObjectsByNameAdapter` writes a Kotlin `object` as its simple name and reads that name back as the singleton (fails with `require` if the name doesn't match). Useful for sealed hierarchies of objects:
+
+```kotlin
+val moshi = Moshi.Builder()
+    .add(ObjectsByNameAdapter)
+    .asConfigurable()
+    .withStandardMappings()
+    .done()
+```
+
 ## Gotchas
 
 - **MoshiNode, not JsonElement**: Moshi uses its own `MoshiNode` sealed interface for JSON nodes, not Moshi's internal types.
