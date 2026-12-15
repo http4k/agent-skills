@@ -21,6 +21,7 @@ Response(OK).datastarElements(
 // Navigate the browser (Datastar's fetch follows redirects without moving the page, so answer with a script instead)
 Response(OK).datastarGoTo(Uri.of("/done"), selector = Selector.of("#placeholder"))
 Element.goTo(Uri.of("/done"))   // the underlying <script> Element; the target must exist to append into
+Element.goToUnlessRedirecting(Uri.of("/fallback"))   // only navigates if no goTo is already redirecting
 
 // Update reactive signals/store
 Response(OK).datastarSignals(
